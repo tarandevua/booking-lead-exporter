@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Booking Lead Exporter",
+  "version": "1.0.0",
+  "description": "Export Booking.com hotel URLs to urls.txt",
+  "permissions": ["storage", "downloads", "activeTab", "scripting"],
+  "host_permissions": ["https://www.booking.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.booking.com/*"],
+      "js": ["utils.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
